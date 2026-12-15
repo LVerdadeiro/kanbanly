@@ -109,7 +109,10 @@ function renderSummary() {
   const who = state.filter ? ` de ${state.filter}` : "";
   $("#summary").textContent =
     `${stats.total} ${stats.total === 1 ? "tarefa" : "tarefas"}${who} · ` +
-    STATUSES.map((s) => `${stats[s]} ${LABELS[s].toLowerCase()}`).join(" · ");
+    STATUSES.map((s) => {
+      const label = s === "concluida" && stats[s] !== 1 ? "concluídas" : LABELS[s].toLowerCase();
+      return `${stats[s]} ${label}`;
+    }).join(" · ");
 }
 
 function renderColumn(status) {
