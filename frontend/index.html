@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Quadro de Tarefas</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232563eb'/%3E%3Crect x='6' y='7' width='5' height='18' rx='1.5' fill='white'/%3E%3Crect x='13.5' y='7' width='5' height='12' rx='1.5' fill='white'/%3E%3Crect x='21' y='7' width='5' height='8' rx='1.5' fill='white'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar__title">
+      <h1>Quadro de Tarefas</h1>
+      <p id="summary" class="muted" aria-live="polite">Carregando…</p>
+    </div>
+    <div class="topbar__actions">
+      <label class="filter">
+        <span>Responsável</span>
+        <select id="filter" aria-label="Filtrar por responsável">
+          <option value="">Todos</option>
+        </select>
+      </label>
+      <button type="button" id="new-task" class="btn btn--primary">+ Nova tarefa</button>
+    </div>
+  </header>
+
+  <main>
+    <p id="error" class="banner banner--error" role="alert" hidden></p>
+
+    <div id="board" class="board">
+      <section class="column" data-status="a_fazer" aria-labelledby="h-a_fazer">
+        <header class="column__header">
+          <h2 id="h-a_fazer"><span class="dot"></span>A fazer</h2>
+          <span class="count" data-count="a_fazer" aria-label="Quantidade de tarefas">0</span>
+        </header>
+        <div class="list" data-status="a_fazer"></div>
+      </section>
+
+      <section class="column" data-status="em_andamento" aria-labelledby="h-em_andamento">
+        <header class="column__header">
+          <h2 id="h-em_andamento"><span class="dot"></span>Em andamento</h2>
+          <span class="count" data-count="em_andamento" aria-label="Quantidade de tarefas">0</span>
+        </header>
+        <div class="list" data-status="em_andamento"></div>
+      </section>
+
+      <section class="column" data-status="concluida" aria-labelledby="h-concluida">
+        <header class="column__header">
+          <h2 id="h-concluida"><span class="dot"></span>Concluída</h2>
+          <span class="count" data-count="concluida" aria-label="Quantidade de tarefas">0</span>
+        </header>
+        <div class="list" data-status="concluida"></div>
+      </section>
+    </div>
+  </main>
+
+  <dialog id="task-dialog" aria-labelledby="dialog-title">
+    <form id="task-form" method="dialog" novalidate>
+      <h2 id="dialog-title">Nova tarefa</h2>
+
+      <label class="field">
+        <span>Título</span>
+        <input id="f-title" name="title" type="text" maxlength="120" required autocomplete="off">
+      </label>
+
+      <label class="field">
+        <span>Descrição <small class="muted">(opcional)</small></span>
+        <textarea id="f-description" name="description" rows="4" maxlength="2000"></textarea>
+      </label>
+
+      <div class="field-row">
+        <label class="field">
+          <span>Responsável</span>
+          <input id="f-assignee" name="assignee" type="text" maxlength="60" required list="assignee-options" autocomplete="off">
+          <datalist id="assignee-options"></datalist>
+        </label>
+
+        <label class="field">
+          <span>Status</span>
+          <select id="f-status" name="status">
+            <option value="a_fazer">A fazer</option>
+            <option value="em_andamento">Em andamento</option>
+            <option value="concluida">Concluída</option>
+          </select>
+        </label>
+      </div>
+
+      <p id="form-error" class="banner banner--error" role="alert" hidden></p>
+
+      <div class="dialog__actions">
+        <button type="button" id="btn-delete" class="btn btn--danger" hidden>Excluir</button>
+        <span class="spacer"></span>
+        <button type="button" id="btn-cancel" class="btn">Cancelar</button>
+        <button type="submit" id="btn-save" class="btn btn--primary">Salvar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>

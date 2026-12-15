@@ -135,6 +135,22 @@ def test_missing_task_returns_404(client, method, path, body):
     assert r.status_code == 404
 
 
+# --- concorrência --------------------------------------------------------------
+def test_parallel_requests_all_succeed(client):
+    """O navegador dispara várias chamadas de uma vez; nenhuma pode dar 500."""
+    from concurrent.futures import ThreadPoolExecutor
+
+    make(client, "A")
+    paths = ["/api/tasks", "/api/assignees", "/api/stats"]
+
+    def hit(i):
+        return client.get(paths[i % 3]).status_code
+
+    with ThreadPoolExecutor(max_workers=8) as pool:
+        codes = list(pool.map(hit, range(150)))
+    assert set(codes) == {200}
+
+
 # --- servidor estático ---------------------------------------------------------
 @pytest.mark.parametrize("path", ["/backend/main.py", "/%2e%2e/backend/main.py", "/.git/config"])
 def test_static_server_does_not_expose_files_outside_frontend(client, path):

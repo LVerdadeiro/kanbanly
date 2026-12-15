@@ -27,7 +27,9 @@ CREATE INDEX IF NOT EXISTS idx_tasks_assignee ON tasks (assignee);
 
 
 def connect() -> sqlite3.Connection:
-    conn = sqlite3.connect(DB_PATH)
+    # O FastAPI pode abrir a conexão (dependência) e usá-la (rota) em threads diferentes.
+    # É seguro: cada requisição tem a sua própria conexão, usada por uma etapa de cada vez.
+    conn = sqlite3.connect(DB_PATH, check_same_thread=False)
     conn.row_factory = sqlite3.Row
     conn.execute("PRAGMA foreign_keys = ON")
     return conn
