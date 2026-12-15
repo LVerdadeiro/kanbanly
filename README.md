@@ -1,4 +1,4 @@
-# Quadro de Tarefas (Kanban)
+# Quadro de Tarefas (Kanbanly)
 
 Sistema web de controle de tarefas para uma equipe, em formato de quadro kanban.
 Projeto de demonstração: back-end em **Python (FastAPI) + SQLite** e front-end em **HTML, CSS e JavaScript puro**, sem etapa de build. Um único comando sobe tudo.
