@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+
+# Banco de dados local (recriado pelo seed na primeira execução)
+*.db
+*.db-journal
+*.sqlite3
+
+# Variáveis de ambiente
+.env
+
+# Editores / sistema
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
